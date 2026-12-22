@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SXRQHIqypXKf3e8VRBGVAndjTKxgXrereR0fVVzqUm8='; style-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-brlgIttEd/Q7ojcCuUdE/BMEc80AeFOglfe6fm+Dgc4='; style-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ci credi o ci pensi?</title>
@@ -526,7 +526,7 @@ function musicOff(){if(!MU.ac)return;MU.g.gain.setTargetAtTime(0,MU.ac.currentTi
 function duck(on){MU.duck=on;if(MU.ac&&MU.t)MU.g.gain.setTargetAtTime(LV(),MU.ac.currentTime,.25)}
 $('bMus').onclick=()=>{MU.on=!MU.on;$('bMus').setAttribute('aria-pressed',MU.on);$('bMus').textContent='Musica: '+(MU.on?'sì':'no');MU.on?musicOn():musicOff()};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function deal(){const P=ALL.filter(s=>s.lv===st.lvl),must=P.filter(s=>s.trust||s.inj||s.id===9),rest=shuffle(P.filter(s=>!s.trust&&!s.inj));return shuffle([...must,...rest.slice(0,NL[st.lvl]-must.length)]).map(s=>s.id)}
+function deal(){const P=ALL.filter(s=>s.lv===st.lvl),must=P.filter(s=>s.trust||s.inj||s.id===9),rest=shuffle(P.filter(s=>!must.includes(s)));return shuffle([...must,...rest.slice(0,NL[st.lvl]-must.length)]).map(s=>s.id)}
 const cur=()=>ALL.find(s=>s.id===st.deck[st.i]);
 function show(p){for(const k of['pStart','pPlay','pEnd'])$(k).classList.toggle('hidden',k!==p)}
 function dots(){$('dots').innerHTML=st.deck.map((_,k)=>{const a=st.ans[k];return `<i class="${a?(a.pts===1?'ok':a.pts?'half':'ko'):(k===st.i?'cur':'')}"></i>`}).join('');$('cnt').textContent=`${st.i+1} di ${st.deck.length}`}
